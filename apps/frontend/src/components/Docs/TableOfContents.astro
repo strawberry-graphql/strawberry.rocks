@@ -11,7 +11,7 @@ const { toc } = Astro.props;
 ---
 
 <nav class="toc">
-  <ul class="typography-paragraph">
+  <ul class="typography-paragraph-2">
     {
       toc.map((item) => (
         <li style={`margin-left: calc(${item.depth - 1} * 8px)`}>
@@ -26,6 +26,8 @@ const { toc } = Astro.props;
   nav {
     --indicator-top: 0;
     --indicator-height: 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
 
   ul {
@@ -119,7 +121,7 @@ const { toc } = Astro.props;
         const navItemTop = navItemRect.top;
         const height = navItemRect.height;
 
-        const top = navItemTop - tocElementRect.top;
+        const top = navItemTop - tocElementRect.top + tocElement.scrollTop;
 
         tocElement.style.setProperty("--indicator-top", `${top}px`);
         tocElement.style.setProperty("--indicator-height", `${height}px`);

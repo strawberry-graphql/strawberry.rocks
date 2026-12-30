@@ -1,0 +1,26 @@
+<template id="carbon-ad">
+  <div class="carbon-ad" style="min-height: 280px; flex-shrink: 0;">
+    <script
+      is:inline
+      async
+      type="text/javascript"
+      src="//cdn.carbonads.com/carbon.js?serve=CWBIC53Y&placement=strawberryrocks&format=cover"
+      id="_carbonads_js"></script>
+  </div>
+</template>
+
+<script>
+  const template = document.querySelector<HTMLTemplateElement>("#carbon-ad");
+
+  // Only request an impression on the live site when the sidebar is visible.
+  if (
+    location.hostname === "strawberry.rocks" &&
+    template?.parentElement?.offsetWidth
+  ) {
+    const ad = document.importNode(template.content, true);
+    const script = ad.querySelector("script");
+
+    script?.addEventListener("error", () => script.parentElement?.remove());
+    template.replaceWith(ad);
+  }
+</script>
