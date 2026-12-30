@@ -286,11 +286,11 @@ mutation CreateTask {
 > [\!WARNING]
 > Only the type's `get_queryset` is applied when resolving related objects. Permission
 > extensions, such as `HasRetvalPerm`, are not checked for them.
-> 
+>
 > Also, a `GlobalID` can refer to any type that implements `Node` in your schema. If more
 > than one type is defined for the same model, a user can relate an object through any
 > of them, so make sure all of them restrict their `get_queryset`.
-> 
+>
 
 
 `mutations.create` and `mutations.update` don't restrict related objects referenced by a

@@ -130,6 +130,14 @@
   .page-nav {
     display: block;
   }
+
+  .page-nav:has(> .carbon-ad) {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    /* Leave room for the desktop header and keep the TOC usable on short screens. */
+    max-height: max(480px, 100vh - 136px);
+  }
 }
 
 .content,
